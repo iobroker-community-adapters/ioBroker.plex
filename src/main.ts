@@ -17,6 +17,7 @@ import { PlexNotifications } from './lib/plexNotifications';
 import { PlexPinAuth } from './lib/plexPinAuth';
 import { Library } from './lib/library';
 import { Controller, parsePlayerChannelId } from './lib/players';
+import { setViewOffset } from './lib/viewOffset';
 
 // tautulli-api ships no types — declare a minimal interface for the surface we use.
 interface TautulliLike {
@@ -131,6 +132,8 @@ class Plex extends utils.Adapter {
     private playing: string[] = [];
     private streams = 0;
     private playingDevice: PlayingDeviceEntry[] = [];
+    /** Player prefixes whose `Metadata.viewOffset` object was made sure of in this run (#736). */
+    private viewOffsetObjectEnsured = new Set<string>();
     private playerIds: string[] = [];
     /**
      * UUIDs (Plex `machineIdentifier` / `clientIdentifier`) of players that have been
@@ -1964,8 +1967,8 @@ class Plex extends utils.Adapter {
                 }
             }
             if (player) {
-                // only the cached value: the next tick of refreshViewOffset writes the states
-                this.library.setDeviceState(`${player.prefix}.Metadata.viewOffset`, viewOffset);
+                // the next tick of refreshViewOffset counts up from here and writes the other states
+                void setViewOffset(this.library, this.viewOffsetObjectEnsured, player.prefix, viewOffset);
             }
         }
     }
@@ -2513,18 +2516,9 @@ class Plex extends utils.Adapter {
             this.playingDevice.forEach(player => {
                 let state = `${player.prefix}.Metadata.viewOffset`;
                 const value = (this.library.getDeviceState(state) || 0) + 1000;
-                let node = this.library.getNode('playing.metadata.viewOffset', true);
-                void this.library.set(
-                    {
-                        node: state,
-                        type: node.type,
-                        role: node.role,
-                        description: node.description,
-                    },
-                    value,
-                );
+                void setViewOffset(this.library, this.viewOffsetObjectEnsured, player.prefix, value);
                 state += 'Seconds';
-                node = this.library.getNode('playing.metadata.viewOffset', true);
+                let node = this.library.getNode('playing.metadata.viewOffset', true);
                 void this.library.set(
                     {
                         node: state,

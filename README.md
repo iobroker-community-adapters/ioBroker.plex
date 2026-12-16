@@ -136,6 +136,9 @@ This adapter would not have been possible without the great work of @Zefau (http
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (GermanBluefox) (bug) Missing object for `Metadata.viewOffset` caused a warning every second during playback (#736)
+
 ### 3.1.0 (2026-11-25)
 - (GermanBluefox) Added dashboard tiles for Aura and other dashboards: now playing with controls, recent activity and Tautulli watch statistics
 - (copilot) Adapter requires node.js >= 22.19.0 now

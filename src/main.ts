@@ -1968,6 +1968,12 @@ class Plex extends utils.Adapter {
             }
             if (player) {
                 // the next tick of refreshViewOffset counts up from here and writes the other states
+                const state = `${player.prefix}.Metadata.viewOffset`;
+                if (this.library._STATES[state] !== undefined) {
+                    // Update the cache right away: setViewOffset() writes it only after the async
+                    // setState, and a tick in between would count up from the old position.
+                    this.library.setDeviceState(state, viewOffset);
+                }
                 void setViewOffset(this.library, this.viewOffsetObjectEnsured, player.prefix, viewOffset);
             }
         }

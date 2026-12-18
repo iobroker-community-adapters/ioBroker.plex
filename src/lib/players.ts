@@ -376,6 +376,8 @@ export class Player {
         if (data) {
             Object.assign(this.config, data);
         }
+        // inverted `connected` with role indicator.maintenance.unreach (required by typedetector)
+        this.config.unreachable = !this.config.connected;
         // for backward compatibility
         this.address = this.address || this.config.localAddress || '';
         this._controller._library.set(

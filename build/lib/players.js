@@ -266,6 +266,7 @@ class Player {
     if (data) {
       Object.assign(this.config, data);
     }
+    this.config.unreachable = !this.config.connected;
     this.address = this.address || this.config.localAddress || "";
     this._controller._library.set(
       {

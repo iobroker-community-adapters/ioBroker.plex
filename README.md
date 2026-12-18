@@ -138,6 +138,7 @@ This adapter would not have been possible without the great work of @Zefau (http
 -->
 ### **WORK IN PROGRESS**
 - (GermanBluefox) (bug) Missing object for `Metadata.viewOffset` caused a warning every second during playback (#736)
+- (GermanBluefox) Added state `Player.unreachable` with role `indicator.maintenance.unreach` as inverted counterpart of `Player.connected` (#733)
 
 ### 3.1.0 (2026-11-25)
 - (GermanBluefox) Added dashboard tiles for Aura and other dashboards: now playing with controls, recent activity and Tautulli watch statistics

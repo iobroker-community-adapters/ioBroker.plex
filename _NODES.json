@@ -7340,6 +7340,23 @@
         "role": "indicator.reachable",
         "type": "boolean"
     },
+    "playing.player.unreachable": {
+        "description": {
+            "en": "Player is not connected with plex adapter",
+            "de": "Der Player ist nicht mit dem Plex-Adapter verbunden",
+            "ru": "Плеер не подключен к адаптеру plex",
+            "pt": "O leitor não está ligado ao adaptador plex",
+            "nl": "Speler is niet verbonden met plex-adapter",
+            "fr": "Le lecteur n'est pas connecté à l'adaptateur plex",
+            "it": "Il lettore non è collegato all'adattatore plex",
+            "es": "El reproductor no está conectado al adaptador Plex",
+            "pl": "Odtwarzacz nie jest połączony z adapterem plex",
+            "uk": "Плеєр не підключений до адаптера plex",
+            "zh-cn": "播放器未连接 plex 适配器"
+        },
+        "role": "indicator.maintenance.unreach",
+        "type": "boolean"
+    },
     "playing.player.controllable": {
         "description": {
             "en": "Player is controllable from this adapter",

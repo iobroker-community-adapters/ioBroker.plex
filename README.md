@@ -137,6 +137,7 @@ This adapter would not have been possible without the great work of @Zefau (http
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
 - (GermanBluefox) (bug) Missing object for `Metadata.viewOffset` caused a warning every second during playback (#736)
 - (GermanBluefox) Added state `Player.unreachable` with role `indicator.maintenance.unreach` as inverted counterpart of `Player.connected` (#733)
 
